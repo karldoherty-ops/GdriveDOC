@@ -26,4 +26,10 @@ LDFLAGS     := -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(notd
 
 LIBS        := -lnx
 
+.PHONY: all
+all: $(BUILD) $(TARGET).nro
+
+$(BUILD):
+	@mkdir -p $@
+
 include $(DEVKITPRO)/libnx/switch_rules

@@ -1,0 +1,35 @@
+name: Build gdriveDOC
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Nintendo Switch NRO
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkita64:20260219
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Build gdriveDOC
+        run: |
+          make
+
+      - name: Verify output
+        run: |
+          test -f gdriveDOC.nro
+          ls -lh gdriveDOC.nro
+
+      - name: Upload NRO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gdriveDOC-nro
+          path: gdriveDOC.nro
+          if-no-files-found: error

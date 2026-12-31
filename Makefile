@@ -4,8 +4,6 @@
 
 .SUFFIXES:
 
-include $(DEVKITPRO)/libnx/switch_rules
-
 TARGET      := gdriveDOC
 BUILD       := build
 SOURCES     := source
